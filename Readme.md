@@ -21,7 +21,7 @@
 Ba LED được điều khiển bởi ba task riêng biệt trong FreeRTOS.
 
 
-## ê. Cấu hình FreeRTOS (tóm tắt)
+## 3. Cấu hình FreeRTOS (tóm tắt)
 
 | Task Name | Chức năng | Ưu tiên | Tần số |
 |---|---|---:|---:|
@@ -33,12 +33,12 @@ Ghi chú: ưu tiên số lớn hơn = mức ưu tiên cao hơn.
 
 ---
 
-## 6. Hình minh họa
+## 4. Hình minh họa
 ![](img/anh.jpg)
 
 ---
 
-## 7. Mã nguồn chính (tóm tắt)
+## 5. Mã nguồn chính (tóm tắt)
 
 1) Khai báo (ví dụ trong `Core/Inc/main.h`):
 
@@ -66,7 +66,7 @@ xTaskCreate(vTaskBlink25Hz, "LED25Hz", 128, NULL, 0, NULL);
 **Gọi hàm tạo task FreeRTOS: tham số theo thứ tự — hàm task, tên, kích thước stack, tham số truyền vào (NULL), độ ưu tiên (0), và con trỏ lưu handle (NULL = không lưu).**
 
 
-5) Task LED1 (3Hz), LED2 (10Hz) và LED3 (25Hz):
+3) Task LED1 (3Hz), LED2 (10Hz) và LED3 (25Hz):
 
 ```c
 void vTaskBlink3Hz(void *pvParameters) {
@@ -96,13 +96,13 @@ void vTaskBlink25Hz(void *pvParameters) {
 
 ---
 
-## 8. Source Code
+## 6. Source Code
 #### Source code: [Mã nguồn chính](User/main.c)
 
 - Video demo: https://drive.google.com/file/d/1TGZXjy8vQ2uARfhg47MrhXTECS0gZ88F/view?usp=sharing
 ---
 
-## 9. Kết luận
+## 7. Kết luận
 - Chương trình cho thấy FreeRTOS giúp quản lý nhiều task song song hiệu quả.
 
 Hướng phát triển: mở rộng điều khiển nhiều ngoại vi (motor, sensor), dùng Queue/Message để truyền dữ liệu giữa task, thêm giao thức lệnh phong phú hơn (ví dụ JSON hoặc lệnh có tham số).
